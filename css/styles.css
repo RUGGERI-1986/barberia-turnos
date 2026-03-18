@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+nav button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #333;
+  color: #f0f0f0;
+  font-size: 16px;
+}
+
+nav button.active {
+  background: #d4a017;
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #d4a017;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#horarios-disponibles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.horario-btn {
+  padding: 8px 14px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #f0f0f0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.horario-btn.selected {
+  background: #d4a017;
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+#confirmacion {
+  background: #2a2a2a;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+#lista-turnos {
+  margin-top: 15px;
+}
+
+.turno-card {
+  background: #2a2a2a;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+#bloqueos {
+  margin-top: 40px;
+}
+
+.btn-secondary {
+  background: #333;
+  color: #f0f0f0;
+  margin-right: 8px;
+}

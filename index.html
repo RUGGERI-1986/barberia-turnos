@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbería - Turnos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav>
+    <button id="btn-cliente" class="active">Sacar Turno</button>
+    <button id="btn-barbero">Panel Barbero</button>
+  </nav>
+
+  <!-- VISTA CLIENTE -->
+  <section id="vista-cliente">
+    <h1>Reservá tu turno</h1>
+    <div id="formulario-turno">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="tel" id="telefono" placeholder="Tu teléfono" required>
+      <input type="email" id="email" placeholder="Tu email" required>
+      <input type="date" id="fecha">
+      <div id="horarios-disponibles"></div>
+      <button id="btn-reservar">Reservar Turno</button>
+    </div>
+    <div id="confirmacion" style="display:none">
+      <h2>¡Turno confirmado!</h2>
+      <p id="detalle-confirmacion"></p>
+      <p>Te enviamos un email con el link para cancelar si lo necesitás.</p>
+    </div>
+  </section>
+
+  <!-- VISTA BARBERO -->
+  <section id="vista-barbero" style="display:none">
+    <h1>Panel del Barbero</h1>
+    <div id="agenda">
+      <h2>Agenda</h2>
+      <button id="btn-hoy">Hoy</button>
+      <button id="btn-semana">Esta semana</button>
+      <div id="lista-turnos"></div>
+    </div>
+    <div id="bloqueos">
+      <h2>Bloquear horarios</h2>
+      <input type="date" id="bloqueo-fecha-inicio" placeholder="Fecha inicio">
+      <input type="date" id="bloqueo-fecha-fin" placeholder="Fecha fin">
+      <input type="time" id="bloqueo-hora-inicio">
+      <input type="time" id="bloqueo-hora-fin">
+      <input type="text" id="bloqueo-motivo" placeholder="Motivo (opcional)">
+      <button id="btn-bloquear">Bloquear</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
