@@ -118,7 +118,7 @@ btnReservar.addEventListener('click', async () => {
       fecha,
       hora: horaSeleccionada,
       estado: 'confirmado',
-      token_cancelacion: tokenok
+      token_cancelacion: token
     })
 
   if (error) {
@@ -208,7 +208,8 @@ async function cargarTurnos(inicio, fin) {
       <strong>${t.fecha} - ${t.hora.slice(0, 5)}</strong>
       <p>${t.nombre} | ${t.telefono}</p>
       <a href="https://wa.me/54${t.telefono}" target="_blank">Enviar WhatsApp</a>
-      <button onclick="cancelarTurnoBarbero(${t.id})" style="background:#e53e3e; margin-top:10px;">Cancelar turno</button>
+      <button onclick="cancelarTurnoBarbero(${t.id})" style="background:#e53e3e; margin-top:10px; margin-right:8px;">Cancelar turno</button>
+      <button onclick="completarTurno(${t.id})" style="background:#38a169; margin-top:10px;">Completado</button>
     </div>
   `).join('')
 }
@@ -259,5 +260,20 @@ window.cancelarTurnoBarbero = async (id) => {
   }
 
   alert('Turno cancelado.')
+  cargarTurnosHoy()
+}
+
+window.completarTurno = async (id) => {
+  const { error } = await supabase
+    .from('turnos')
+    .update({ estado: 'completado' })
+    .eq('id', id)
+
+  if (error) {
+    alert('Error al marcar como completado.')
+    return
+  }
+
+  alert('Turno marcado como completado.')
   cargarTurnosHoy()
 }
