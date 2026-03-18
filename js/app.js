@@ -208,6 +208,7 @@ async function cargarTurnos(inicio, fin) {
       <strong>${t.fecha} - ${t.hora.slice(0, 5)}</strong>
       <p>${t.nombre} | ${t.telefono}</p>
       <a href="https://wa.me/54${t.telefono}" target="_blank">Enviar WhatsApp</a>
+      <button onclick="cancelarTurnoBarbero(${t.id})" style="background:#e53e3e; margin-top:10px;">Cancelar turno</button>
     </div>
   `).join('')
 }
@@ -242,3 +243,21 @@ document.getElementById('btn-bloquear').addEventListener('click', async () => {
 
   alert('Horario bloqueado correctamente.')
 })
+
+window.cancelarTurnoBarbero = async (id) => {
+  const confirmar = confirm('¿Cancelar este turno?')
+  if (!confirmar) return
+
+  const { error } = await supabase
+    .from('turnos')
+    .update({ estado: 'cancelado' })
+    .eq('id', id)
+
+  if (error) {
+    alert('Error al cancelar.')
+    return
+  }
+
+  alert('Turno cancelado.')
+  cargarTurnosHoy()
+}
