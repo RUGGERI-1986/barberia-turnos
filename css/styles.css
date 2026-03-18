@@ -5,12 +5,38 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #1a1a1a;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #121212;
   color: #f0f0f0;
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 20px 40px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid #2a2a2a;
+  margin-bottom: 24px;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid #FBBF24;
+}
+
+header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #f0f0f0;
+}
+
+header h1 span {
+  color: #FBBF24;
 }
 
 nav {
@@ -20,52 +46,70 @@ nav {
 }
 
 nav button {
-  padding: 10px 20px;
+  padding: 10px 24px;
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  background: #333;
+  background: #2a2a2a;
   color: #f0f0f0;
-  font-size: 16px;
+  font-size: 15px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 600;
+  transition: background 0.2s;
 }
 
 nav button.active {
-  background: #d4a017;
-  color: #1a1a1a;
-  font-weight: bold;
+  background: #FBBF24;
+  color: #121212;
 }
 
 h1 {
   margin-bottom: 20px;
-  font-size: 24px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 h2 {
   margin-bottom: 15px;
-  font-size: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #FBBF24;
 }
 
 input {
   display: block;
   width: 100%;
-  padding: 10px;
+  padding: 12px 14px;
   margin-bottom: 12px;
-  border-radius: 6px;
-  border: 1px solid #444;
-  background: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1e1e1e;
   color: #f0f0f0;
-  font-size: 16px;
+  font-size: 15px;
+  font-family: 'Poppins', Arial, sans-serif;
+  transition: border 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #FBBF24;
 }
 
 button {
-  padding: 10px 20px;
+  padding: 11px 22px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  background: #d4a017;
-  color: #1a1a1a;
-  font-size: 16px;
-  font-weight: bold;
+  background: #FBBF24;
+  color: #121212;
+  font-size: 15px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
 }
 
 #horarios-disponibles {
@@ -77,25 +121,34 @@ button {
 
 .horario-btn {
   padding: 8px 14px;
-  background: #2a2a2a;
-  border: 1px solid #444;
-  border-radius: 6px;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
   color: #f0f0f0;
   cursor: pointer;
   font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 400;
 }
 
 .horario-btn.selected {
-  background: #d4a017;
-  color: #1a1a1a;
-  font-weight: bold;
+  background: #FBBF24;
+  color: #121212;
+  font-weight: 700;
+  border-color: #FBBF24;
 }
 
 #confirmacion {
-  background: #2a2a2a;
-  padding: 20px;
-  border-radius: 8px;
+  background: #1e1e1e;
+  border: 1px solid #FBBF24;
+  padding: 24px;
+  border-radius: 12px;
   margin-top: 20px;
+}
+
+#confirmacion h2 {
+  color: #FBBF24;
+  margin-bottom: 10px;
 }
 
 #lista-turnos {
@@ -103,18 +156,45 @@ button {
 }
 
 .turno-card {
-  background: #2a2a2a;
-  padding: 15px;
-  border-radius: 8px;
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  padding: 16px;
+  border-radius: 10px;
   margin-bottom: 10px;
+}
+
+.turno-card strong {
+  color: #FBBF24;
+  font-size: 15px;
+}
+
+.turno-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #FBBF24;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 #bloqueos {
   margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #2a2a2a;
 }
 
-.btn-secondary {
-  background: #333;
-  color: #f0f0f0;
-  margin-right: 8px;
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  nav button {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
 }

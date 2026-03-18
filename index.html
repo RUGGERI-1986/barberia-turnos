@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barbería - Turnos</title>
+  <title>El Búnker - Turnos</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- NAVEGACIÓN -->
+  <header>
+    <img src="img/logo.png" alt="El Búnker Barbershop" class="logo">
+    <h1>El Búnker <span>Barbershop</span></h1>
+  </header>
+
   <nav>
     <button id="btn-cliente" class="active">Sacar Turno</button>
     <button id="btn-barbero">Panel Barbero</button>
   </nav>
 
-  <!-- VISTA CLIENTE -->
   <section id="vista-cliente">
     <h1>Reservá tu turno</h1>
     <div id="formulario-turno">
@@ -32,7 +36,6 @@
     </div>
   </section>
 
-  <!-- VISTA BARBERO -->
   <section id="vista-barbero" style="display:none">
     <h1>Panel del Barbero</h1>
     <div id="agenda">
